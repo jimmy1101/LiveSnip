@@ -11,7 +11,7 @@ from PySide6.QtGui import (
     QLinearGradient, QRadialGradient, QGuiApplication
 )
 from PySide6.QtWidgets import (
-    QWidget, QApplication, QMenu, QFileDialog, QPushButton,
+    QWidget, QApplication, QMenu, QPushButton,
     QToolTip, QInputDialog, QFrame, QHBoxLayout
 )
 
@@ -20,6 +20,7 @@ from core.annotation import (
     AnnotationManager, RectShape, EllipseShape, ArrowShape,
     PenShape, TextShape, MosaicShape
 )
+from core.save_helper import save_pixmap_with_dialog
 from ui.annotation_bar import AnnotationToolbar
 
 if sys.platform == "win32":
@@ -864,9 +865,7 @@ class PinWindow(QWidget):
         QToolTip.showText(QCursor.pos(), "已复制图片到剪贴板", self, msecShowTime=1500)
 
     def save_image(self):
-        path, _ = QFileDialog.getSaveFileName(self, "保存贴图", "", "PNG Image (*.png);;JPEG Image (*.jpg)")
-        if path:
-            self.get_baked_pixmap().save(path)
+        save_pixmap_with_dialog(self, self.get_baked_pixmap(), title="保存贴图", prefix="LiveSnip_Pin")
 
     # --- Painting ---
 

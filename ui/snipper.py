@@ -7,7 +7,7 @@ from PySide6.QtGui import (
     QCursor, QFont, QFontMetrics, QKeySequence
 )
 from PySide6.QtWidgets import (
-    QWidget, QHBoxLayout, QVBoxLayout, QPushButton, QFileDialog, QApplication,
+    QWidget, QHBoxLayout, QVBoxLayout, QPushButton, QApplication,
     QToolTip, QInputDialog, QFrame, QButtonGroup, QColorDialog
 )
 
@@ -15,6 +15,7 @@ from core.annotation import (
     AnnotationManager, RectShape, EllipseShape, ArrowShape,
     PenShape, TextShape, MosaicShape
 )
+from core.save_helper import save_pixmap_with_dialog
 from core.window_detector import get_window_rect_at_point
 from ui.magnifier import MagnifierHUD, MagnifierOverlayWidget
 from ui.annotation_bar import PALETTE_COLORS, ColorDotButton
@@ -1097,9 +1098,7 @@ class SnipperWidget(QWidget):
     def confirm_save(self):
         pixmap = self.get_cropped_pixmap()
         if not pixmap.isNull():
-            path, _ = QFileDialog.getSaveFileName(self, "保存截图", "", "Images (*.png *.jpg *.bmp)")
-            if path:
-                pixmap.save(path)
+            save_pixmap_with_dialog(self, pixmap, title="保存截图", prefix="LiveSnip")
         self._hide_overlay_and_tools()
 
     def hideEvent(self, event):
